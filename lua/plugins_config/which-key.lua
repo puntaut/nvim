@@ -21,13 +21,14 @@ return {
     "folke/which-key.nvim",
     event = "VeryLazy",
     opts = {
-        preset = "modern",
+        preset = "helix",
+        show_help = false,
         win = {
             no_overlap = false, -- Don't shrink/crop popup when cursor is near the bottom
+            padding = { 0, 1 },
         },
         layout = {
-            width = { min = 20 },
-            spacing = 3,
+            spacing = 2,
         },
         spec = spec,
     },
@@ -37,7 +38,7 @@ return {
             function()
                 require("which-key").show({ global = false })
             end,
-            desc = "Buffer Local Keymaps (which-key)",
+            desc = "Buffer keymaps",
         },
     },
 }
