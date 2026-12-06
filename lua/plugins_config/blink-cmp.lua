@@ -24,7 +24,7 @@ return {
             ['<C-l>'] = { 'scroll_documentation_down', 'fallback' },
 
             ['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
-            ['<S-Tab>'] = { 'select_next', 'snippet_backward', 'fallback' },
+            ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
 
             ['<C-f>s'] = { 'show_signature', 'hide_signature', 'fallback' },
         },
@@ -47,7 +47,14 @@ return {
             },
         },
         sources = {
-            default = { 'lsp', 'path', 'snippets', 'buffer' },
+            default = { 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
+            providers = {
+                lazydev = {
+                    name = 'LazyDev',
+                    module = 'lazydev.integrations.blink',
+                    score_offset = 100,
+                },
+            },
         },
         cmdline = {
             sources = function()

@@ -10,6 +10,6 @@ if not vim.loop.fs_stat(lazypath) then
     })
 end
 vim.opt.rtp:prepend(lazypath)
-vim.keymap.set('n', '<space>ll', '<cmd>Lazy<CR>')
+vim.keymap.set("n", "<space>ll", "<cmd>Lazy<CR>", { desc = "Open Lazy" })
 
 require("lazy").setup("plugins_config")

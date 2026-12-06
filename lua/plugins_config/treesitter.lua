@@ -1,38 +1,43 @@
 local config = function()
-    require('nvim-treesitter.configs').setup {
+    require("nvim-treesitter.configs").setup({
         auto_install = true,
-        ensure_installed = { "c", "cpp", "lua", "vim", "python", "json", "json5", "bash", "verilog" },
+        ensure_installed = { "c", "cpp", "java", "lua", "vim", "vimdoc", "python", "json", "json5", "bash", "verilog" },
         textobjects = {
             select = {
                 enable = true,
                 lookahead = true,
                 keymaps = {
-                    ["if"] = "@function.inner",
-                    ["af"] = "@function.outer",
-                    ["ia"] = "@parameter.inner",
-                    ["aa"] = "@parameter.outer",
+                    ["if"] = { query = "@function.inner", desc = "Inner function" },
+                    ["af"] = { query = "@function.outer", desc = "Outer function" },
+                    ["ic"] = { query = "@class.inner", desc = "Inner class" },
+                    ["ac"] = { query = "@class.outer", desc = "Outer class" },
+                    ["ia"] = { query = "@parameter.inner", desc = "Inner parameter" },
+                    ["aa"] = { query = "@parameter.outer", desc = "Outer parameter" },
                 },
-                -- selection_modes = {
-                --     ['@parameter.outer'] = 'v', -- charwise
-                --     ['@function.outer'] = 'V', -- linewise
-                --     ['@class.outer'] = '<c-v>', -- blockwise
-                -- },
                 include_surrounding_whitespace = false,
             },
             move = {
                 enable = true,
                 set_jump = true,
                 goto_next_start = {
-                    ["]a"] = "@parameter.inner",
+                    ["]f"] = { query = "@function.outer", desc = "Next function start" },
+                    ["]c"] = { query = "@class.outer", desc = "Next class start" },
+                    ["]a"] = { query = "@parameter.inner", desc = "Next parameter start" },
                 },
                 goto_previous_start = {
-                    ["[a"] = "@parameter.inner",
+                    ["[f"] = { query = "@function.outer", desc = "Previous function start" },
+                    ["[c"] = { query = "@class.outer", desc = "Previous class start" },
+                    ["[a"] = { query = "@parameter.inner", desc = "Previous parameter start" },
                 },
                 goto_next_end = {
-                    ["]A"] = "@parameter.inner",
+                    ["]F"] = { query = "@function.outer", desc = "Next function end" },
+                    ["]C"] = { query = "@class.outer", desc = "Next class end" },
+                    ["]A"] = { query = "@parameter.inner", desc = "Next parameter end" },
                 },
                 goto_previous_end = {
-                    ["[A"] = "@parameter.inner",
+                    ["[F"] = { query = "@function.outer", desc = "Previous function end" },
+                    ["[C"] = { query = "@class.outer", desc = "Previous class end" },
+                    ["[A"] = { query = "@parameter.inner", desc = "Previous parameter end" },
                 },
             },
         },
@@ -41,7 +46,7 @@ local config = function()
             keymaps = {
                 node_incremental = "v",
                 node_decremental = "V",
-                init_selection = false, -- set to `false` to disable one of the mappings
+                init_selection = false,
                 scope_incremental = false,
             },
         },
@@ -55,27 +60,38 @@ local config = function()
             enable = false,
             use_languagetree = true,
         },
-    }
-    -- local ts_repeat_move = require "nvim-treesitter.textobjects.repeatable_move"
-
-    -- -- Repeat movement with ; and ,
-    -- -- ensure ; goes forward and , goes backward regardless of the last direction
-    -- vim.keymap.set({ "n", "x", "o" }, "'", ts_repeat_move.repeat_last_move_next)
-    -- vim.keymap.set({ "n", "x", "o" }, '"', ts_repeat_move.repeat_last_move_previous)
+    })
 end
 
 return {
     {
-        -- Syntax
         "nvim-treesitter/nvim-treesitter",
         config = config,
     },
     {
-        -- TextObjects
         "nvim-treesitter/nvim-treesitter-textobjects",
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
-            "backdround/improved-ft.nvim", -- THIS IS FOR using repeated move purpose
+            "backdround/improved-ft.nvim",
+        },
+    },
+    {
+        "nvim-treesitter/nvim-treesitter-context",
+        event = "BufReadPre",
+        dependencies = { "nvim-treesitter/nvim-treesitter" },
+        opts = {
+            enable = true,
+            max_lines = 3,
+            trim_scope = "outer",
+        },
+        keys = {
+            {
+                "<leader>uc",
+                function()
+                    require("treesitter-context").toggle()
+                end,
+                desc = "Toggle treesitter context",
+            },
         },
     },
 }

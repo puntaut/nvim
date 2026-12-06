@@ -22,7 +22,45 @@ local config = function()
         },
         sections = {
             lualine_a = { 'mode' },
-            lualine_b = { 'branch', 'diff', 'diagnostics' },
+            lualine_b = {
+                'branch',
+                'diff',
+                {
+                    'diagnostics',
+                    sections = { 'error' },
+                    padding = { left = 1, right = 0 },
+                    on_click = function(_, button)
+                        if button == 'l' then
+                            require('trouble').toggle({
+                                mode = 'diagnostics',
+                                filter = { buf = 0, severity = vim.diagnostic.severity.ERROR },
+                            })
+                        elseif button == 'r' then
+                            require('trouble').toggle({
+                                mode = 'diagnostics',
+                                filter = { severity = vim.diagnostic.severity.ERROR },
+                            })
+                        end
+                    end,
+                },
+                {
+                    'diagnostics',
+                    sections = { 'warn', 'info', 'hint' },
+                    padding = { left = 1, right = 1 },
+                    on_click = function(_, button)
+                        if button == 'l' then
+                            require('trouble').toggle({
+                                mode = 'diagnostics',
+                                filter = { buf = 0 },
+                            })
+                        elseif button == 'r' then
+                            require('trouble').toggle({
+                                mode = 'diagnostics',
+                            })
+                        end
+                    end,
+                },
+            },
             lualine_c = { { 'filename', path = 3 } },
             lualine_x = {
                 {
