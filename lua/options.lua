@@ -31,7 +31,7 @@
 -- vim.opt.synmaxcol = 240
 vim.opt.history = 100
 vim.opt.shortmess:append "sI"
-vim.opt.swapfile = false
+vim.o.updatetime = 250
 
 vim.opt.clipboard:append("unnamedplus")
 vim.opt.paste = false
@@ -54,10 +54,11 @@ vim.o.smartindent = true
 vim.o.autoindent = true
 -- vim.opt.iskeyword:append("-")
 
--- Backup options
+-- Backup & Undo options
 vim.o.backup = false
 vim.o.swapfile = false
 vim.o.writebackup = false
+vim.o.undofile = true
 
 -- Searching
 vim.o.incsearch = true

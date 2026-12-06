@@ -8,7 +8,7 @@ pcall(vim.keymap.del, "n", "gri")
 pcall(vim.keymap.del, "n", "grt")
 
 -- Clear Search Highlight
-map("", "\\", "<cmd>nohlsearch<cr>", { silent = true, desc = "Clear search highlight" })
+map({ "n", "x" }, "\\", "<cmd>nohlsearch<cr>", { silent = true, desc = "Clear search highlight" })
 
 -- Window Navigation
 map("n", "<C-h>", "<C-w>h", { silent = true, desc = "Go to left window" })
@@ -22,8 +22,13 @@ map("n", "<C-Down>", "<cmd>resize -2<cr>", { silent = true, desc = "Decrease win
 map("n", "<C-Left>", "<cmd>vertical resize -4<cr>", { silent = true, desc = "Decrease window width" })
 map("n", "<C-Right>", "<cmd>vertical resize +4<cr>", { silent = true, desc = "Increase window width" })
 
--- Change In Word / Subword Using Enter (black-hole register)
-map("n", "<CR>", '"_ciw', { silent = true, desc = "Change inner word" })
+-- Change In Word / Subword Using Enter (black-hole register, normal editable buffers only)
+map("n", "<CR>", function()
+    if vim.bo.buftype == "" and vim.bo.modifiable and vim.fn.getcmdwintype() == "" then
+        return '"_ciw'
+    end
+    return "<CR>"
+end, { expr = true, silent = true, desc = "Change inner word" })
 map("n", "<S-CR>", '"_c<cmd>lua require("various-textobjs").subword("inner")<CR>', { silent = true, desc = "Change inner subword" })
 
 -- Centered Block & Search Navigation
@@ -35,9 +40,9 @@ map("n", "n", "nzz", { silent = true, desc = "Next search result (centered)" })
 map("n", "N", "Nzz", { silent = true, desc = "Previous search result (centered)" })
 
 -- Delete / Change Without Polluting Clipboard
-map("", "D", '"_d', { silent = true, desc = "Delete (black-hole)" })
+map({ "n", "x" }, "D", '"_d', { silent = true, desc = "Delete (black-hole)" })
 map("n", "DD", '"_dd', { silent = true, desc = "Delete line (black-hole)" })
-map("", "c", '"_c', { silent = true, desc = "Change (black-hole)" })
+map({ "n", "x" }, "c", '"_c', { silent = true, desc = "Change (black-hole)" })
 map("n", "cc", '"_cc', { silent = true, desc = "Change line (black-hole)" })
 
 -- Macros
@@ -51,10 +56,10 @@ map("n", "YY", '"+yy', { silent = true, desc = "Yank line to clipboard" })
 map("x", "y", "may`a", { silent = true, desc = "Yank selection (keep cursor)" })
 
 -- Disable J (K is preserved for LSP hover)
-map("", "J", "", { silent = true, desc = "Disabled" })
+map({ "n", "x" }, "J", "<Nop>", { silent = true, desc = "Disabled" })
 
 -- Save Buffer
-map("", "<D-s>", "<Cmd>update<CR>", { silent = true, desc = "Save buffer" })
+map({ "n", "x", "i", "s" }, "<D-s>", "<Cmd>update<CR>", { silent = true, desc = "Save buffer" })
 
 -- Diagnostics Navigation
 map("n", "[d", function()
